@@ -49,7 +49,8 @@
 
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
+  environment.sessionVariables.LIBGL_ALWAYS_SOFTWARE = "1";
+  
   # --- Sound ---
   security.rtkit.enable = true;
   services.pipewire = {
