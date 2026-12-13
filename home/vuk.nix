@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, osConfig, pkgs, ... }:
 {
   home.username = "vuk";
   home.homeDirectory = "/home/vuk";
@@ -27,6 +27,7 @@
 
   # Link hyprland config to dotfiles
   xdg.configFile."hypr/hyprland.lua".source = config.lib.file.mkOutOfStoreSymlink "/home/vuk/nixos-config/dotfiles/hypr/hyprland.lua";
+  xdg.configFile."hypr/host.lua".source = config.lib.file.mkOutOfStoreSymlink "/home/vuk/nixos-config/dotfiles/hypr/host-${osConfig.networking.hostName}.lua";
 
   home.packages = with pkgs; [
     firefox        # browser

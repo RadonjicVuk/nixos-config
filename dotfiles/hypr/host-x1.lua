@@ -1,0 +1,1 @@
+-- Hyprland settings for the laptop only
