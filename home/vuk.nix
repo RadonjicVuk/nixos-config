@@ -25,6 +25,9 @@
   # Notifications
   services.mako.enable = true;
 
+  # Authentication agent
+  services.hyprpolkitagent.enable = true;
+
   # Link hyprland config to dotfiles
   xdg.configFile."hypr/hyprland.lua".source = config.lib.file.mkOutOfStoreSymlink "/home/vuk/nixos-config/dotfiles/hypr/hyprland.lua";
   xdg.configFile."hypr/host.lua".source = config.lib.file.mkOutOfStoreSymlink "/home/vuk/nixos-config/dotfiles/hypr/host-${osConfig.networking.hostName}.lua";
@@ -36,6 +39,7 @@
     pavucontrol    # volume control
     wl-clipboard   # copy/paste from the terminal
     grim slurp     # screenshots
+    claude-desktop
     btop fastfetch
   ];
 }
