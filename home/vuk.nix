@@ -25,6 +25,9 @@
   # Notifications
   services.mako.enable = true;
 
+  # Link hyprland config to dotfiles
+  xdg.configFile."hypr/hyprland.lua".source = config.lib.file.mkOutOfStoreSymlink "/home/vuk/nixos-config/dotfiles/hypr/hyprland.lua";
+
   home.packages = with pkgs; [
     firefox        # browser
     wofi           # app launcher
