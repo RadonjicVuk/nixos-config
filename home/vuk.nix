@@ -227,7 +227,8 @@ in
     # Apps
     spotify        # music
     # editor; told to use the GNOME keyring (it can't detect it on Hyprland)
-    (vscode.override { commandLineArgs = "--password-store=gnome-libsecret"; })
+    # .fhs = runs VS Code in a "normal Linux" layout so extensions (Copilot) find OpenSSL etc.
+    (vscode.override { commandLineArgs = "--password-store=gnome-libsecret"; }).fhs
     vesktop        # chat
     zapzap         # WhatsApp (WhatsApp Web wrapper; no official Linux app)
   ];
