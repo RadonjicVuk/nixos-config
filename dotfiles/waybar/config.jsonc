@@ -1,0 +1,37 @@
+// SLAB — text-only bar. Workspaces, window title, battery, clock. Nothing else.
+{
+    "layer": "top",
+    "position": "top",
+    "height": 22,
+    "spacing": 0,
+
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["hyprland/window"],
+    "modules-right": ["battery", "clock"],
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "persistent-workspaces": { "*": 5 }
+    },
+
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 80,
+        "separate-outputs": true
+    },
+
+    "battery": {
+        "interval": 30,
+        "states": { "warning": 25, "critical": 12 },
+        "format": "BAT {capacity}",
+        "format-charging": "CHG {capacity}",
+        "format-plugged": "AC {capacity}",
+        "tooltip-format": "{timeTo}  {power} W"
+    },
+
+    "clock": {
+        "interval": 60,
+        "format": "{:%H:%M}",
+        "tooltip-format": "{:%A %d.%m.%Y  week %V}"
+    }
+}

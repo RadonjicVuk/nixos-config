@@ -1,0 +1,78 @@
+/* SLAB — square, 1px rules, inversion for emphasis, orange only for alerts */
+
+* {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: #0f0e12;
+    color: #8a8a8f;
+    border-bottom: 1px solid #2a2930;
+}
+
+tooltip {
+    background: #0f0e12;
+    border: 1px solid #f1f2f2;
+    border-radius: 0;
+}
+tooltip label {
+    color: #f1f2f2;
+}
+
+#workspaces button {
+    padding: 0 9px;
+    color: #8a8a8f;
+    background: transparent;
+    border-radius: 0;
+}
+#workspaces button:hover {
+    background: #18171c;
+    color: #f1f2f2;
+    box-shadow: none;
+}
+#workspaces button.empty {
+    color: #4a4950;
+}
+#workspaces button.active {
+    background: #f1f2f2;
+    color: #0f0e12;
+}
+#workspaces button.urgent {
+    background: #ff5f1f;
+    color: #0f0e12;
+}
+
+#window {
+    padding: 0 12px;
+}
+window#waybar.empty #window {
+    background: transparent;
+}
+
+#battery,
+#clock {
+    padding: 0 10px;
+    border-left: 1px solid #2a2930;
+}
+
+#clock {
+    color: #f1f2f2;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #f1f2f2;
+}
+#battery.warning:not(.charging) {
+    color: #ff5f1f;
+}
+#battery.critical:not(.charging) {
+    background: #ff5f1f;
+    color: #0f0e12;
+}
