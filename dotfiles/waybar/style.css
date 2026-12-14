@@ -23,7 +23,7 @@ window#waybar {
 .modules-left,
 .modules-center,
 .modules-right {
-    background: @bg;
+    background: @bg_alpha;   /* see-through; opacity is set in home/vuk.nix */
     border: 1px solid @edge;
     margin: 0;
 }
