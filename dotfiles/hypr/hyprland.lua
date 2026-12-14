@@ -37,7 +37,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "nautilus"
-local menu        = "wofi --show drun"
+local menu = "wofi --show drun"
 
 
 -------------------
@@ -55,6 +55,9 @@ local menu        = "wofi --show drun"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
+hl.on("hyprland.start", function ()
+  hl.exec_cmd("hyprpaper")
+end)
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -371,4 +374,3 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
-pcall(function() dofile(os.getenv("HOME") .. "/.config/hypr/host.lua") end)

@@ -22,16 +22,26 @@
     systemd.enable = true;
   };
 
+  # Terminal file manager
+  programs.lf = {
+    enable = true;
+    settings = {
+      hidden = true;
+      icons = true;
+      drawbox = true;
+    };
+  };
+
   # Notifications
   services.mako.enable = true;
 
   # Authentication agent
   services.hyprpolkitagent.enable = true;
 
-  # Link hyprland config to dotfiles
+  # Link config to dotfiles
   xdg.configFile."hypr/hyprland.lua".source = config.lib.file.mkOutOfStoreSymlink "/home/vuk/nixos-config/dotfiles/hypr/hyprland.lua";
-  xdg.configFile."hypr/host.lua".source = config.lib.file.mkOutOfStoreSymlink "/home/vuk/nixos-config/dotfiles/hypr/host-${osConfig.networking.hostName}.lua";
-
+  xdg.configFile."hypr/hyprpaper.conf".source = config.lib.file.mkOutOfStoreSymlink "/home/vuk/nixos-config/dotfiles/hypr/hyprpaper.conf";
+  
   home.packages = with pkgs; [
     firefox        # browser
     wofi           # app launcher
@@ -39,6 +49,7 @@
     pavucontrol    # volume control
     wl-clipboard   # copy/paste from the terminal
     grim slurp     # screenshots
+    hyprpaper      # wallpaper
     claude-desktop
     btop fastfetch
   ];
