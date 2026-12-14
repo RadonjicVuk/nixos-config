@@ -1,15 +1,12 @@
-{ config, osConfig, pkgs, ... }:
+{ config, osConfig, lib, pkgs, ... }:
 let
-  # SLAB palette (keep in sync with dotfiles/hypr/hyprland.lua and waybar/style.css)
-  c = {
-    bg      = "#0f0e12";
-    surface = "#18171c";
-    rule    = "#2a2930";
-    muted   = "#8a8a8f";
-    fg      = "#f1f2f2";
-    accent  = "#ff5f1f";
-  };
-  link = path: config.lib.file.mkOutOfStoreSymlink "/home/vuk/nixos-config/dotfiles/${path}";
+  # SLAB palette: single source in ./palette.nix
+  c = import ./palette.nix;
+  hex = color: lib.removePrefix "#" color;      # "#0f0e12" -> "0f0e12"
+  rgb = color: "rgb(${hex color})";             # hyprlock colour format
+
+  repo = "${config.home.homeDirectory}/nixos-config";
+  link = path: config.lib.file.mkOutOfStoreSymlink "${repo}/dotfiles/${path}";
 in
 {
   home.username = "vuk";
@@ -62,14 +59,14 @@ in
       url_color = c.muted;
 
       # Mostly grey, muted hues so syntax highlighting still works; red = signal orange
-      color0  = c.bg;       color8  = "#4a4950";
+      color0  = c.bg;       color8  = c.dim;
       color1  = c.accent;   color9  = "#ff7a45";
       color2  = "#a8b5a2";  color10 = "#c2cfbc";
       color3  = "#d6c38b";  color11 = "#e8d7a3";
       color4  = "#8a9bb0";  color12 = "#a6b6c9";
       color5  = "#a593a8";  color13 = "#bfadc2";
       color6  = "#8fb0ab";  color14 = "#abc9c4";
-      color7  = "#c6c6ca";  color15 = c.fg;
+      color7  = c.light;    color15 = c.fg;
     };
   };
 
@@ -78,6 +75,9 @@ in
     enable = true;
     systemd.enable = true;
   };
+  # If waybar crashes, wait 3 s before restarting so systemd never hits its
+  # "5 failures in 10 s" limit and gives up (the logout crash-loop).
+  systemd.user.services.waybar.Service.RestartSec = 3;
 
   # --- Launcher ---
   programs.fuzzel = {
@@ -87,6 +87,7 @@ in
         font = "IBM Plex Mono:size=13";
         prompt = ''"> "'';
         terminal = "kitty";
+        launch-prefix = "uwsm app --";   # apps start as their own systemd unit, not as fuzzel/Hyprland children
         icons-enabled = "no";
         width = 48;
         lines = 12;
@@ -99,15 +100,15 @@ in
         radius = 0;
       };
       colors = {
-        background     = "0f0e12ff";
-        text           = "8a8a8fff";
-        prompt         = "f1f2f2ff";
-        input          = "f1f2f2ff";
-        match          = "ff5f1fff";
-        selection      = "f1f2f2ff";
-        selection-text = "0f0e12ff";
-        selection-match = "ff5f1fff";
-        border         = "f1f2f2ff";
+        background      = "${hex c.bg}ff";
+        text            = "${hex c.muted}ff";
+        prompt          = "${hex c.fg}ff";
+        input           = "${hex c.fg}ff";
+        match           = "${hex c.accent}ff";
+        selection       = "${hex c.fg}ff";
+        selection-text  = "${hex c.bg}ff";
+        selection-match = "${hex c.accent}ff";
+        border          = "${hex c.fg}ff";
       };
     };
   };
@@ -181,6 +182,67 @@ in
 
   # Authentication agent
   services.hyprpolkitagent.enable = true;
+
+  # --- Lock screen: locks when the lid closes (no idle lock, no auto-suspend) ---
+  programs.hyprlock = {
+    enable = true;
+    settings = {
+      general.hide_cursor = true;
+      background = [ { color = (rgb c.bg); } ];
+      label = [
+        {
+          text = "$TIME";
+          font_family = "IBM Plex Mono";
+          font_size = 72;
+          color = (rgb c.fg);
+          position = "0, 120";
+          halign = "center";
+          valign = "center";
+        }
+        {
+          text = "LOCKED";
+          font_family = "IBM Plex Mono";
+          font_size = 13;
+          color = (rgb c.muted);
+          position = "0, 50";
+          halign = "center";
+          valign = "center";
+        }
+      ];
+      input-field = [
+        {
+          size = "320, 44";
+          position = "0, -20";
+          halign = "center";
+          valign = "center";
+          rounding = 0;
+          outline_thickness = 1;
+          outer_color = (rgb c.fg);
+          inner_color = (rgb c.bg);
+          font_color = (rgb c.fg);
+          font_family = "IBM Plex Mono";
+          check_color = (rgb c.muted);
+          fail_color = (rgb c.accent);
+          fail_text = "WRONG PASSWORD";
+          placeholder_text = "PASSWORD";
+          dots_rounding = 0;
+          fade_on_empty = false;
+        }
+      ];
+    };
+  };
+
+  # Lock before sleep. Lid close = sleep (NixOS default), so lid close = lock.
+  # No listeners = nothing happens on idle.
+  # Safety guard: only active once hosts/x1/default.nix has
+  # `security.pam.services.hyprlock = { };` (without it hyprlock can't check your password).
+  services.hypridle = {
+    enable = osConfig.security.pam.services ? hyprlock;
+    settings.general = {
+      lock_cmd = "pidof hyprlock || hyprlock";
+      before_sleep_cmd = "loginctl lock-session";
+    };
+  };
   
   # --- App theme: dark, matching SLAB ---
   gtk = {
@@ -208,6 +270,24 @@ in
   xdg.configFile."hypr/hyprpaper.conf".source = link "hypr/hyprpaper.conf";
   xdg.configFile."waybar/config.jsonc".source = link "waybar/config.jsonc";
   xdg.configFile."waybar/style.css".source    = link "waybar/style.css";
+
+  # --- Generated from palette.nix (read by the live dotfiles above) ---
+  xdg.configFile."hypr/palette.lua".text = ''
+    -- Generated from home/palette.nix by home-manager. Do not edit; change palette.nix.
+    return {
+    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "  ${name} = \"${hex value}\",") c)}
+    }
+  '';
+  xdg.configFile."waybar/colors.css".text = ''
+    /* Generated from home/palette.nix by home-manager. Do not edit; change palette.nix. */
+    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "@define-color ${name} ${value};") c)}
+  '';
+
+  # --- Session environment (UWSM loads this at login for EVERY app and service) ---
+  xdg.configFile."uwsm/env".text = ''
+    # Electron apps can't detect the GNOME keyring on Hyprland; tell Claude desktop to use it
+    export CLAUDE_PASSWORD_STORE=gnome-libsecret
+  '';
 
   home.packages = with pkgs; [
     firefox        # browser

@@ -1,8 +1,21 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
+    inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x1-9th-gen
+    inputs.home-manager.nixosModules.home-manager
   ];
+
+  # --- Extra packages from other flakes ---
+  nixpkgs.overlays = [ inputs.claude-desktop.overlays.default ];
+
+  # --- Home Manager (your user config lives in home/vuk.nix) ---
+  home-manager = {
+    useGlobalPkgs = true;          # use this system's pkgs (allowUnfree + overlays apply)
+    useUserPackages = true;
+    backupFileExtension = "hm-bak";
+    users.vuk = import ../../home/vuk.nix;
+  };
 
   networking.hostName = "x1";
 
@@ -39,6 +52,9 @@
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.greetd.enableGnomeKeyring = true;   # unlock it automatically at login
   programs.seahorse.enable = true;                          # optional: app to view/manage saved passwords
+
+  # --- Lock after sleep ---
+  security.pam.services.hyprlock = { };
 
   # --- Hyprland ---
   programs.hyprland = {

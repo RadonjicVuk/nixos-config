@@ -1,5 +1,8 @@
 /* SLAB bar — floating blocks, 1px rules, big workspace numbers.
-   Inversion marks "active", orange only for alerts. Saves reload live. */
+   Inversion marks "active", orange only for alerts. Saves reload live.
+   Colours (@bg, @fg, @accent ...) come from colors.css, generated from home/palette.nix. */
+
+@import "colors.css";
 
 * {
     font-family: "IBM Plex Mono", monospace;
@@ -13,25 +16,25 @@
 
 window#waybar {
     background: transparent;
-    color: #f1f2f2;
+    color: @fg;
 }
 
 /* The three blocks */
 .modules-left,
 .modules-center,
 .modules-right {
-    background: #0f0e12;
-    border: 1px solid #3a3940;
+    background: @bg;
+    border: 1px solid @edge;
     margin: 0;
 }
 
 tooltip {
-    background: #0f0e12;
-    border: 1px solid #f1f2f2;
+    background: @bg;
+    border: 1px solid @fg;
     border-radius: 0;
 }
 tooltip label {
-    color: #f1f2f2;
+    color: @fg;
     font-size: 14px;
 }
 
@@ -44,30 +47,30 @@ tooltip label {
     font-weight: 500;
     padding: 3px 13px;
     min-width: 14px;
-    color: #c6c6ca;
+    color: @light;
     background: transparent;
-    border-right: 1px solid #2a2930;
+    border-right: 1px solid @rule;
 }
 #workspaces button.empty {
-    color: #4a4950;
+    color: @dim;
 }
 #workspaces button:hover {
-    background: #18171c;
-    color: #f1f2f2;
+    background: @surface;
+    color: @fg;
     box-shadow: none;
 }
 #workspaces button.active {
-    background: #f1f2f2;
-    color: #0f0e12;
+    background: @fg;
+    color: @bg;
 }
 #workspaces button.urgent {
-    background: #ff5f1f;
-    color: #0f0e12;
+    background: @accent;
+    color: @bg;
 }
 
 #window {
     padding: 0 14px;
-    color: #8a8a8f;
+    color: @muted;
 }
 window#waybar.empty #window {
     padding: 0;
@@ -89,8 +92,8 @@ window#waybar.empty #window {
 #network,
 #battery {
     padding: 3px 14px;
-    color: #8a8a8f;
-    border-left: 1px solid #2a2930;
+    color: @muted;
+    border-left: 1px solid @rule;
 }
 #memory {
     border-left: none;
@@ -103,14 +106,14 @@ window#waybar.empty #window {
 #pulseaudio.muted,
 #network.disconnected,
 #battery.warning:not(.charging) {
-    color: #ff5f1f;
+    color: @accent;
 }
 
 #battery.charging,
 #battery.plugged {
-    color: #c6c6ca;
+    color: @light;
 }
 #battery.critical:not(.charging) {
-    background: #ff5f1f;
-    color: #0f0e12;
+    background: @accent;
+    color: @bg;
 }
