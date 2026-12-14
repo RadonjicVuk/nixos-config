@@ -1,8 +1,9 @@
-/* SLAB — square, 1px rules, inversion for emphasis, orange only for alerts */
+/* SLAB bar — floating blocks, 1px rules, big workspace numbers.
+   Inversion marks "active", orange only for alerts. Saves reload live. */
 
 * {
     font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
+    font-size: 15px;
     border: none;
     border-radius: 0;
     min-height: 0;
@@ -11,9 +12,17 @@
 }
 
 window#waybar {
+    background: transparent;
+    color: #f1f2f2;
+}
+
+/* The three blocks */
+.modules-left,
+.modules-center,
+.modules-right {
     background: #0f0e12;
-    color: #8a8a8f;
-    border-bottom: 1px solid #2a2930;
+    border: 1px solid #3a3940;
+    margin: 0;
 }
 
 tooltip {
@@ -23,21 +32,29 @@ tooltip {
 }
 tooltip label {
     color: #f1f2f2;
+    font-size: 14px;
 }
 
+/* ---- Workspaces: big numbers ---- */
+#workspaces {
+    padding: 0;
+}
 #workspaces button {
-    padding: 0 9px;
-    color: #8a8a8f;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 3px 13px;
+    min-width: 14px;
+    color: #c6c6ca;
     background: transparent;
-    border-radius: 0;
+    border-right: 1px solid #2a2930;
+}
+#workspaces button.empty {
+    color: #4a4950;
 }
 #workspaces button:hover {
     background: #18171c;
     color: #f1f2f2;
     box-shadow: none;
-}
-#workspaces button.empty {
-    color: #4a4950;
 }
 #workspaces button.active {
     background: #f1f2f2;
@@ -49,28 +66,49 @@ tooltip label {
 }
 
 #window {
-    padding: 0 12px;
+    padding: 0 14px;
+    color: #8a8a8f;
 }
 window#waybar.empty #window {
-    background: transparent;
+    padding: 0;
 }
 
-#battery,
+/* ---- Clock ---- */
 #clock {
-    padding: 0 10px;
+    padding: 3px 16px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* ---- Right block: bold white LABEL, smaller grey value ----
+   (labels are coloured in config.jsonc; the colour here is the value's) */
+#memory,
+#temperature,
+#backlight,
+#pulseaudio,
+#network,
+#battery {
+    padding: 3px 14px;
+    color: #8a8a8f;
     border-left: 1px solid #2a2930;
 }
+#memory {
+    border-left: none;
+}
 
-#clock {
-    color: #f1f2f2;
+/* Alerts: the value turns orange */
+#memory.warning,
+#memory.critical,
+#temperature.critical,
+#pulseaudio.muted,
+#network.disconnected,
+#battery.warning:not(.charging) {
+    color: #ff5f1f;
 }
 
 #battery.charging,
 #battery.plugged {
-    color: #f1f2f2;
-}
-#battery.warning:not(.charging) {
-    color: #ff5f1f;
+    color: #c6c6ca;
 }
 #battery.critical:not(.charging) {
     background: #ff5f1f;

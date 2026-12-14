@@ -1,7 +1,7 @@
 -- ================================================================
 --  SLAB — brutalist monochrome Hyprland config (Hyprland 0.57, Lua)
---  Square corners, 1px rules, no gaps, no blur, no animations.
---  Colour only for focus and alerts.
+--  Square corners, 1px rules, 4px gaps, no shadows,
+--  short snappy animations. Colour only for focus and alerts.
 -- ================================================================
 
 
@@ -28,7 +28,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = 1,        -- 1:1 pixels (was "auto" = 1.5). Back to 1.5 if too small.
 })
 
 
@@ -58,6 +58,9 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
+-- Electron apps can't detect the GNOME keyring on Hyprland; tell Claude desktop to use it
+hl.env("CLAUDE_PASSWORD_STORE", "gnome-libsecret")
+
 
 -----------------------
 ---- LOOK AND FEEL ----
@@ -65,8 +68,8 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.config({
     general = {
-        gaps_in     = 0,
-        gaps_out    = 0,
+        gaps_in     = 2,   -- 4px between windows (2px from each side)
+        gaps_out    = 4,   -- 4px to the screen edge / bar
         border_size = 1,
 
         col = {
@@ -86,13 +89,34 @@ hl.config({
         inactive_opacity = 1.0,
 
         shadow = { enabled = false },
-        blur   = { enabled = false },
+
+        blur = { enabled = false },
     },
 
     animations = {
-        enabled = false,
+        enabled = true,
     },
 })
+
+
+--------------------
+---- ANIMATIONS ----
+--------------------
+-- Short and snappy: things move into place and stop, no bounce.
+
+hl.curve("snap",   { type = "bezier", points = { {0.20, 1.00}, {0.30, 1.00} } })
+hl.curve("linear", { type = "bezier", points = { {0, 0},       {1, 1}       } })
+
+hl.animation({ leaf = "global",      enabled = true, speed = 3,   bezier = "snap" })
+hl.animation({ leaf = "border",      enabled = true, speed = 2,   bezier = "linear" })
+hl.animation({ leaf = "windowsIn",   enabled = true, speed = 2.5, bezier = "snap",   style = "popin 92%" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 1.5, bezier = "linear", style = "popin 92%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 2.5, bezier = "snap" })
+hl.animation({ leaf = "fade",        enabled = true, speed = 2,   bezier = "snap" })
+hl.animation({ leaf = "layers",      enabled = true, speed = 2,   bezier = "snap",   style = "fade" })
+hl.animation({ leaf = "workspaces",  enabled = true, speed = 2.5, bezier = "snap",   style = "slide" })
+-- Scratchpads drop down from the top
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 2.5, bezier = "snap", style = "slidevert" })
 
 hl.config({
     dwindle = {
@@ -281,9 +305,12 @@ hl.bind(mainMod .. " + F11", togglePomodoro)
 -- Clipboard history
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu --prompt 'clip > ' | cliphist decode | wl-copy"))
 
--- Screenshots: region to clipboard / whole screen to ~/Pictures
-hl.bind("Print",         hl.dsp.exec_cmd("grim -g \"$(slurp -b 0f0e1288 -c f1f2f2ff -w 1)\" - | wl-copy"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("mkdir -p ~/Pictures && grim ~/Pictures/$(date +%F_%H-%M-%S).png"))
+-- Screenshots: region to clipboard / whole screen to ~/Pictures (with a notification)
+-- Cancelling the region selection (Esc) exits quietly.
+local shotRegion = [[g=$(slurp -b 0f0e1288 -c f1f2f2ff -w 1) || exit 0; grim -g "$g" - | wl-copy && notify-send -t 2500 'SCREENSHOT' 'Region copied to clipboard']]
+local shotFull   = [[mkdir -p ~/Pictures; f=~/Pictures/$(date +%F_%H-%M-%S).png; grim "$f" && notify-send -t 2500 'SCREENSHOT' "Saved $(basename "$f")"]]
+hl.bind("Print",         hl.dsp.exec_cmd(shotRegion))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd(shotFull))
 
 -- Workspaces with scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))

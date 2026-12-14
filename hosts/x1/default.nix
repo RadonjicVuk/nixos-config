@@ -32,8 +32,13 @@
   # --- User ---
   users.users.vuk = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "video" ];
+    extraGroups = [ "wheel" "networkmanager" "video" "dialout" ];
   };
+
+  # --- Keyring (VS Code, Discord, etc. store passwords here) ---
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;   # unlock it automatically at login
+  programs.seahorse.enable = true;                          # optional: app to view/manage saved passwords
 
   # --- Hyprland ---
   programs.hyprland = {
@@ -49,6 +54,25 @@
   };
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  # --- 1Password ---
+  programs._1password.enable = true;
+  programs._1password-gui = {
+    enable = true;
+    polkitPolicyOwners = [ "vuk" ];
+  };
+
+  # --- Run downloaded Linux programs (Copilot, VS Code extensions, etc.) ---
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      openssl          # Copilot needs this
+      zlib
+      curl
+      icu
+      stdenv.cc.cc.lib # libstdc++, needed by most C++ programs
+    ];
+  };
 
   # --- Sound ---
   security.rtkit.enable = true;

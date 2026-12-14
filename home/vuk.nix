@@ -28,12 +28,22 @@ in
   # --- Fonts ---
   fonts.fontconfig.enable = true;
 
+  # --- Cursor ---
+  home.pointerCursor = {
+    enable = true;
+    package = pkgs.posy-cursors;
+    name = "Posy_Cursor";
+    size = 24;
+    gtk.enable = true;
+    hyprcursor.enable = true;
+  };
+
   # --- Terminal ---
   programs.kitty = {
     enable = true;
     font = {
       name = "IBM Plex Mono";
-      size = 11;
+      size = 13;
     };
     settings = {
       window_padding_width = 6;
@@ -74,7 +84,7 @@ in
     enable = true;
     settings = {
       main = {
-        font = "IBM Plex Mono:size=11";
+        font = "IBM Plex Mono:size=13";
         prompt = ''"> "'';
         terminal = "kitty";
         icons-enabled = "no";
@@ -106,7 +116,7 @@ in
   services.mako = {
     enable = true;
     settings = {
-      font = "IBM Plex Mono 10";
+      font = "IBM Plex Mono 12";
       background-color = c.bg;
       text-color = c.fg;
       border-color = c.fg;
@@ -114,7 +124,7 @@ in
       border-radius = 0;
       padding = "8,10";
       margin = "6";
-      width = 360;
+      width = 420;
       anchor = "top-right";
       default-timeout = 4000;
       max-visible = 3;
@@ -136,7 +146,7 @@ in
   programs.zathura = {
     enable = true;
     options = {
-      font = "IBM Plex Mono 10";
+      font = "IBM Plex Mono 12";
       selection-clipboard = "clipboard";
       default-bg = c.bg;
       default-fg = c.fg;
@@ -171,6 +181,27 @@ in
 
   # Authentication agent
   services.hyprpolkitagent.enable = true;
+  
+  # --- App theme: dark, matching SLAB ---
+  gtk = {
+    enable = true;
+    theme = {
+      name = "Adwaita-dark";              # dark version of the standard GTK theme
+      package = pkgs.gnome-themes-extra;
+    };
+    font = { name = "IBM Plex Sans"; size = 11; };
+    gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+  };
+
+  # GTK4/libadwaita apps (Nautilus) ignore the theme and read this instead
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+
+  # Qt apps (KiCad, some others) follow the same dark look
+  qt = {
+    enable = true;
+    platformTheme.name = "adwaita";
+    style.name = "adwaita-dark";
+  };
 
   # --- Live dotfiles (edit without rebuilding) ---
   xdg.configFile."hypr/hyprland.lua".source  = link "hypr/hyprland.lua";
@@ -192,5 +223,12 @@ in
     ibm-plex       # SLAB font
     claude-desktop
     btop fastfetch
+
+    # Apps
+    spotify        # music
+    # editor; told to use the GNOME keyring (it can't detect it on Hyprland)
+    (vscode.override { commandLineArgs = "--password-store=gnome-libsecret"; })
+    vesktop        # chat
+    zapzap         # WhatsApp (WhatsApp Web wrapper; no official Linux app)
   ];
 }

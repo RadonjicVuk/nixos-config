@@ -1,13 +1,17 @@
-// SLAB — text-only bar. Workspaces, window title, battery, clock. Nothing else.
+// SLAB bar — three floating blocks with 1px borders, matching the windows.
+// Left: workspaces + window title. Centre: date and time. Right: RAM, temp, brightness, volume, network, battery.
 {
     "layer": "top",
     "position": "top",
-    "height": 22,
+    "margin-top": 4,
+    "margin-left": 4,
+    "margin-right": 4,
     "spacing": 0,
+    "reload_style_on_change": true,
 
-    "modules-left": ["hyprland/workspaces"],
-    "modules-center": ["hyprland/window"],
-    "modules-right": ["battery", "clock"],
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["memory", "temperature", "backlight", "pulseaudio", "network", "battery"],
 
     "hyprland/workspaces": {
         "format": "{id}",
@@ -16,22 +20,72 @@
 
     "hyprland/window": {
         "format": "{title}",
-        "max-length": 80,
+        "max-length": 48,
         "separate-outputs": true
+    },
+
+    "clock": {
+        "interval": 30,
+        "format": "<span size='small' foreground='#8a8a8f'>{0:%a %d.%m}</span>  {0:%H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "left",
+            "format": {
+                "weeks": "<span foreground='#4a4950'>{}</span>",
+                "today": "<span background='#f1f2f2' foreground='#0f0e12'> {} </span>"
+            }
+        }
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "<span weight='bold' foreground='#f1f2f2'>RAM</span> <span size='small'>{used:0.1f}G</span>",
+        "states": { "warning": 80, "critical": 92 },
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB  ({percentage}%)",
+        "on-click": "kitty -e btop"
+    },
+
+    "temperature": {
+        "interval": 5,
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 85,
+        "format": "<span weight='bold' foreground='#f1f2f2'>TEMP</span> <span size='small'>{temperatureC}°</span>",
+        "tooltip-format": "CPU package {temperatureC}°C"
+    },
+
+    "backlight": {
+        "format": "<span weight='bold' foreground='#f1f2f2'>BRI</span> <span size='small'>{percent}%</span>",
+        "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+        "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
+        "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "<span weight='bold' foreground='#f1f2f2'>VOL</span> <span size='small'>{volume}%</span>",
+        "format-muted": "<span weight='bold' foreground='#f1f2f2'>VOL</span> <span size='small'>MUTE</span>",
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "tooltip-format": "{desc}"
+    },
+
+    "network": {
+        "interval": 10,
+        "format-wifi": "<span weight='bold' foreground='#f1f2f2'>NET</span> <span size='small'>{essid}</span>",
+        "format-ethernet": "<span weight='bold' foreground='#f1f2f2'>NET</span> <span size='small'>ETH</span>",
+        "format-disconnected": "<span weight='bold' foreground='#f1f2f2'>NET</span> <span size='small'>OFF</span>",
+        "max-length": 32,
+        "tooltip-format": "{ifname}  {ipaddr}  {signalStrength}%",
+        "on-click": "kitty -e nmtui"
     },
 
     "battery": {
         "interval": 30,
         "states": { "warning": 25, "critical": 12 },
-        "format": "BAT {capacity}",
-        "format-charging": "CHG {capacity}",
-        "format-plugged": "AC {capacity}",
+        "format": "<span weight='bold' foreground='#f1f2f2'>BAT</span> <span size='small'>{capacity}%</span>",
+        "format-charging": "<span weight='bold' foreground='#f1f2f2'>CHG</span> <span size='small'>{capacity}%</span>",
+        "format-plugged": "<span weight='bold' foreground='#f1f2f2'>AC</span> <span size='small'>{capacity}%</span>",
         "tooltip-format": "{timeTo}  {power} W"
-    },
-
-    "clock": {
-        "interval": 60,
-        "format": "{:%H:%M}",
-        "tooltip-format": "{:%A %d.%m.%Y  week %V}"
     }
 }
