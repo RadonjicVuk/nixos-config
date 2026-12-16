@@ -23,7 +23,7 @@ window#waybar {
 .modules-left,
 .modules-center,
 .modules-right {
-    background: @bg_alpha;   /* see-through; opacity is set in home/vuk.nix */
+    background: @bg;
     border: 1px solid @edge;
     margin: 0;
 }
@@ -85,6 +85,7 @@ window#waybar.empty #window {
 
 /* ---- Right block: bold white LABEL, smaller grey value ----
    (labels are coloured in config.jsonc; the colour here is the value's) */
+#language,
 #memory,
 #temperature,
 #backlight,
@@ -95,8 +96,8 @@ window#waybar.empty #window {
     color: @muted;
     border-left: 1px solid @rule;
 }
-#memory {
-    border-left: none;
+#language {
+    border-left: none;   /* first cell in the right block */
 }
 
 /* Alerts: the value turns orange */

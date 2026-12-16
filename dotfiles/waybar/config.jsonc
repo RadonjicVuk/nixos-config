@@ -1,7 +1,7 @@
 // SLAB bar — three floating blocks with 1px borders, matching the windows.
 // Left: workspaces + window title. Centre: date and time. Right: RAM, temp, brightness, volume, network, battery.
 {
-    // Label formats + colours are generated from the palette (home/vuk.nix -> labels.jsonc).
+    // Label formats + colours are generated from the palette (home/desktop.nix -> labels.jsonc).
     // Don't add "format" keys below: values here override the included file.
     "include": ["~/.config/waybar/labels.jsonc"],
 
@@ -15,7 +15,7 @@
 
     "modules-left": ["hyprland/workspaces", "hyprland/window"],
     "modules-center": ["clock"],
-    "modules-right": ["memory", "temperature", "backlight", "pulseaudio", "network", "battery"],
+    "modules-right": ["hyprland/language", "memory", "temperature", "backlight", "pulseaudio", "network", "battery"],
 
     "hyprland/workspaces": {
         "format": "{id}",
@@ -35,6 +35,10 @@
             "mode": "month",
             "weeks-pos": "left"
         }
+    },
+
+    "hyprland/language": {
+        "tooltip-format": "{long}  (Super+Space to switch)"
     },
 
     "memory": {
@@ -68,7 +72,8 @@
         "interval": 10,
         "max-length": 32,
         "tooltip-format": "{ifname}  {ipaddr}  {signalStrength}%",
-        "on-click": "uwsm app -- kitty -e nmtui"
+        "on-click": "networkmanager_dmenu",              // Wi-Fi list in fuzzel
+        "on-click-right": "uwsm app -- kitty -e nmtui"   // full editor
     },
 
     "battery": {

@@ -31,6 +31,12 @@
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Belgrade";
   i18n.defaultLocale = "en_US.UTF-8";
+  # English, but European formats: Monday-first weeks, 24-hour clock, DD/MM/YYYY, metric, A4
+  i18n.extraLocaleSettings = {
+    LC_TIME = "en_GB.UTF-8";
+    LC_MEASUREMENT = "en_GB.UTF-8";
+    LC_PAPER = "en_GB.UTF-8";
+  };
 
   # --- Nix ---
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -51,10 +57,15 @@
   # --- Keyring (VS Code, Discord, etc. store passwords here) ---
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.greetd.enableGnomeKeyring = true;   # unlock it automatically at login
+  # Login stays password-only: the keyring is unlocked with the password. greetd checks
+  # passwords through the "login" service, so fingerprint is switched off there.
+  security.pam.services.login.fprintAuth = false;
   programs.seahorse.enable = true;                          # optional: app to view/manage saved passwords
 
   # --- Lock after sleep ---
-  security.pam.services.hyprlock = { };
+  # hyprlock reads the fingerprint itself, next to the password box; adding it here
+  # too would make the password box wait for a finger first.
+  security.pam.services.hyprlock.fprintAuth = false;
 
   # --- Hyprland ---
   programs.hyprland = {
@@ -70,6 +81,14 @@
   };
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  # --- Files: Thunar file manager, trash/USB/phones/network shares, thumbnails ---
+  programs.thunar = {
+    enable = true;
+    plugins = with pkgs; [ thunar-volman ];   # handles USB drives / phones when plugged in
+  };
+  services.gvfs.enable = true;     # trash, USB drives, phones (MTP), SMB/SFTP shares in Thunar & file pickers
+  services.tumbler.enable = true;  # image/video/PDF thumbnails in Thunar
 
   # --- 1Password ---
   programs._1password.enable = true;
@@ -111,15 +130,25 @@
   services.blueman.enable = true;
   services.power-profiles-daemon.enable = true;
   services.thermald.enable = true;
-  services.fwupd.enable = true;
+  services.fwupd.enable = true;     # BIOS/firmware updates: fwupdmgr refresh && fwupdmgr update
+  services.upower.enable = true;    # battery info for apps that ask the system instead of reading it directly
+  services.fprintd.enable = true;   # fingerprint: sudo, polkit prompts, lock screen (enroll with `fprintd-enroll`)
 
-  # --- Intel graphics ---
-  hardware.graphics = {
-    enable = true;
-    extraPackages = with pkgs; [ intel-media-driver ];
-  };
+  # --- Disk ---
+  services.btrfs.autoScrub.enable = true;   # monthly check of the btrfs disk for silent corruption
 
-  environment.systemPackages = with pkgs; [ git vim wget brightnessctl ];
+  # --- Intel graphics (Tiger Lake / Iris Xe) ---
+  # The X1 profile from nixos-hardware can't tell which Intel GPU this is, so it installs every
+  # video driver. Only the newer one (iHD) supports this GPU; it adds that driver itself.
+  hardware.graphics.enable = true;
+  hardware.intelgpu.vaapiDriver = "intel-media-driver";
+  boot.kernelParams = [ "i915.enable_guc=3" ];   # GPU firmware for scheduling + video (as in the Tiger Lake profile)
+
+  environment.systemPackages = with pkgs; [
+    git vim wget brightnessctl
+    libva-utils      # vainfo: is hardware video decoding working?
+    intel-gpu-tools  # intel_gpu_top: live GPU usage
+  ];
 
   # --- Swap ---
   zramSwap.enable = true;
