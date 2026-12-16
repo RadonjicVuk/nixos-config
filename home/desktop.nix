@@ -4,6 +4,10 @@
 let
   inherit (style) c alphaHex hex rgb label;
 
+  # Notification sound: dotfiles/sounds/notification.ogg in the repo (played from there,
+  # so swapping the file needs no rebuild). No file = silent.
+  notifySound = "exec ${pkgs.pipewire}/bin/pw-play ${repo}/dotfiles/sounds/notification.ogg";
+
   repo = "${config.home.homeDirectory}/nixos-config";
   link = path: config.lib.file.mkOutOfStoreSymlink "${repo}/dotfiles/${path}";
 in
@@ -69,9 +73,11 @@ in
       max-visible = 3;
       max-history = 50;   # remember the last 50 dismissed notifications (ALT+SHIFT+N)
       icons = false;
+      on-notify = notifySound;   # play the sound when a notification appears
 
-      "mode=do-not-disturb" = { invisible = 1; };
-      "mode=do-not-disturb urgency=critical" = { invisible = 0; };
+      # Focus mode: hidden and silent, except critical ones (shown, with sound)
+      "mode=do-not-disturb" = { invisible = 1; on-notify = "none"; };
+      "mode=do-not-disturb urgency=critical" = { invisible = 0; on-notify = notifySound; };
       "urgency=critical" = {
         border-color = c.accent;
         default-timeout = 0;

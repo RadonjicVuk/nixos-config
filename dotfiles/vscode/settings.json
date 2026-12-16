@@ -1,0 +1,6 @@
+{
+    // Animate scrolling (touchpad and mouse wheel) instead of jumping step by step
+    "editor.smoothScrolling": true,
+    "workbench.list.smoothScrolling": true,
+    "terminal.integrated.smoothScrolling": true
+}

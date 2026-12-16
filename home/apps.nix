@@ -1,5 +1,5 @@
 # Apps, PDF reader, default apps, standard folders
-{ pkgs, style, ... }:
+{ config, pkgs, style, ... }:
 let
   inherit (style) c rgba;
 in
@@ -36,6 +36,11 @@ in
     enable = true;
     createDirectories = true;
   };
+
+  # --- VS Code settings: a live dotfile (dotfiles/vscode/settings.json), so they're in git
+  # and VS Code's own Settings screen can still save changes (they land in the repo file)
+  xdg.configFile."Code/User/settings.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/vscode/settings.json";
 
   # --- Default apps: what opens a file / link (Thunar, xdg-open, yazi, other apps' links) ---
   xdg.mimeApps = {

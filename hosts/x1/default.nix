@@ -132,6 +132,17 @@
   services.thermald.enable = true;
   services.fwupd.enable = true;     # BIOS/firmware updates: fwupdmgr refresh && fwupdmgr update
   services.upower.enable = true;    # battery info for apps that ask the system instead of reading it directly
+  # Let vuk's background services switch the power profile (the battery check turns on
+  # power saver at 20%). Normally only allowed from the active login session itself.
+  security.polkit.extraConfig = ''
+    polkit.addRule(function (action, subject) {
+      if ((action.id == "net.hadess.PowerProfiles.switch-profile" ||
+           action.id == "org.freedesktop.UPower.PowerProfiles.switch-profile") &&
+          subject.user == "vuk") {
+        return polkit.Result.YES;
+      }
+    });
+  '';
   services.fprintd.enable = true;   # fingerprint: sudo, polkit prompts, lock screen (enroll with `fprintd-enroll`)
 
   # --- Disk ---

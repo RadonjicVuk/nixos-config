@@ -8,7 +8,7 @@ let
     text = builtins.readFile ../dotfiles/scripts/${name}.sh;
   };
 
-  batteryCheck = script "battery-check" [ pkgs.libnotify pkgs.coreutils ];
+  batteryCheck = script "battery-check" [ pkgs.libnotify pkgs.coreutils pkgs.power-profiles-daemon ];   # powerprofilesctl
 in
 {
   home.packages = [

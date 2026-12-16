@@ -20,7 +20,11 @@ in
       enable_audio_bell = "no";
       cursor_shape = "block";
       cursor_blink_interval = 0;
-      background_opacity = opacity;        # see-through (set at the top of this file)
+      background_opacity = opacity;        # see-through (opacity is set in home/vuk.nix)
+
+      # Touchpad scrolling speed (kitty scrolls whole lines). The touchpad's scroll_factor
+      # 0.5 in hyprland.lua made it slow here; 3.0 = about 1.5x the old speed.
+      touch_scroll_multiplier = "3.0";
 
       background = c.bg;
       foreground = c.fg;

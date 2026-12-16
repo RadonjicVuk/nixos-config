@@ -179,6 +179,31 @@ hl.config({
     },
 })
 
+-- Touchpad only (not the TrackPoint): Windows-like scrolling. To undo, delete this block.
+-- Curves are "<step> <points...>": output speed at input speeds 0, step, 2*step ...
+-- (finger speed in touchpad units per ms; anything faster continues the last slope).
+hl.device({
+    name = "syna8008:00-06cb:ce58-touchpad",
+
+    -- Smaller scroll steps overall (1.0 = before)
+    scroll_factor = 0.5,
+
+    -- Scroll curve: slow fingers -> fine steps (0.6x), fast swipes -> far (2x)
+    -- Must come with a custom accel_profile, Hyprland only applies it then
+    scroll_points = "1 0 0.6 1.4 2.4 3.6 5.0 6.6 8.4 10.4",
+
+    -- Cursor curve, standing in for the default one it replaces: slow movement is slowed
+    -- down for precision (1.14x), fast movement speeds up (towards 4.8x).
+    -- Cursor too slow? Raise all the numbers a bit; too fast? lower them.
+    -- (tried "custom 1 0 0.4 1.0 1.8 2.8 4.0 5.4 7.0 8.8": too slow,
+    --  then "custom 1 0 0.6 1.5 2.7 4.2 6 8.1 10.5 13.2": a little too slow,
+    --  then "custom 1 0 0.72 1.8 3.24 5.04 7.2 9.72 12.6 15.84": precise moves a bit slow,
+    --  then "custom 1 0 0.86 2 3.5 5.3 7.4 9.85 12.6 15.84": everything a bit slow,
+    --  then "custom 1 0 0.95 2.2 3.85 5.83 8.14 10.84 13.86 17.42": fast swipes up to 4x,
+    --  then "custom 1 0 0.95 2.2 3.85 5.83 8.33 11.33 14.83 18.83": everything 20% faster)
+    accel_profile = "custom 1 0 1.14 2.64 4.62 7 10 13.6 17.8 22.6",
+})
+
 hl.gesture({
     fingers   = 3,
     direction = "horizontal",
