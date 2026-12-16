@@ -96,7 +96,16 @@ in
         ready_message = "OR TOUCH THE SENSOR";
         present_message = "SCANNING";
       };
-      background = [ { color = (rgb c.bg); } ];
+      # Blurred, darkened screenshot of the desktop behind the lock (palette colour until it's ready)
+      background = [ {
+        path = "screenshot";
+        color = (rgb c.bg);
+        blur_passes = 3;
+        blur_size = 7;
+        brightness = 0.6;
+        contrast = 0.9;
+        vibrancy = 0.1;
+      } ];
       label = [
         {
           text = "$TIME";
