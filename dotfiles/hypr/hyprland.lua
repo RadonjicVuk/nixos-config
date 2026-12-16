@@ -14,8 +14,8 @@
 local ok, P = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/palette.lua")
 if not ok or type(P) ~= "table" then
     P = {
-        bg = "0f0e12", surface = "18171c", rule = "2a2930", edge = "3a3940", dim = "4a4950",
-        muted = "8a8a8f", light = "c6c6ca", fg = "f1f2f2", accent = "ff5f1f",
+        bg = "131714", surface = "202321", rule = "323431", edge = "434442", dim = "5e5d5b",
+        muted = "8e9ea2", light = "c3bbbc", fg = "efe4e6", accent = "d4898d",
     }
 end
 local function rgb(hex) return "rgb(" .. hex .. ")" end
@@ -104,21 +104,34 @@ hl.config({
 --------------------
 ---- ANIMATIONS ----
 --------------------
--- Short and snappy: things move into place and stop, no bounce.
+-- Smooth: windows and pop-ups grow in and glide to a stop; scratchpads spring down
+-- with a tiny overshoot.
+-- speed = tenths of a second (3 = 300 ms). Springs: more stiffness = faster,
+-- more damping = less bounce (damping 26 here = no bounce at all).
 
-hl.curve("snap",   { type = "bezier", points = { {0.20, 1.00}, {0.30, 1.00} } })
-hl.curve("linear", { type = "bezier", points = { {0, 0},       {1, 1}       } })
+-- Ease-out: starts fast, glides to a stop (moves, workspaces, fades)
+hl.curve("smooth",  { type = "bezier", points = { {0.23, 1.00}, {0.32, 1.00} } })
+-- Ease-in: for things leaving the screen
+hl.curve("out",     { type = "bezier", points = { {0.55, 0.00}, {0.90, 0.40} } })
+hl.curve("linear",  { type = "bezier", points = { {0, 0},       {1, 1}       } })
+-- Spring with a slight overshoot: scratchpads "pop" down
+hl.curve("pop",     { type = "spring", mass = 1, stiffness = 170, damping = 19 })
 
-hl.animation({ leaf = "global",      enabled = true, speed = 3,   bezier = "snap" })
-hl.animation({ leaf = "border",      enabled = true, speed = 2,   bezier = "linear" })
-hl.animation({ leaf = "windowsIn",   enabled = true, speed = 2.5, bezier = "snap",   style = "popin 92%" })
-hl.animation({ leaf = "windowsOut",  enabled = true, speed = 1.5, bezier = "linear", style = "popin 92%" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 2.5, bezier = "snap" })
-hl.animation({ leaf = "fade",        enabled = true, speed = 2,   bezier = "snap" })
-hl.animation({ leaf = "layers",      enabled = true, speed = 2,   bezier = "snap",   style = "fade" })
-hl.animation({ leaf = "workspaces",  enabled = true, speed = 2.5, bezier = "snap",   style = "slide" })
+hl.animation({ leaf = "global",      enabled = true, speed = 4,   bezier = "smooth" })
+hl.animation({ leaf = "border",      enabled = true, speed = 3,   bezier = "linear" })
+-- Windows grow in without overshoot: going past 100% made the 1px border flicker
+hl.animation({ leaf = "windowsIn",   enabled = true, speed = 4,   bezier = "smooth", style = "popin 85%" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 2,   bezier = "out",    style = "popin 85%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 4,   bezier = "smooth" })
+hl.animation({ leaf = "fade",        enabled = true, speed = 3,   bezier = "smooth" })
+hl.animation({ leaf = "fadeOut",     enabled = true, speed = 2,   bezier = "out" })
+-- Bar, launcher, notifications and volume pop-ups grow in too, without overshoot
+-- (overshoot made fuzzel's 1px border flicker, same as windows)
+hl.animation({ leaf = "layersIn",    enabled = true, speed = 3,   bezier = "smooth", style = "popin 85%" })
+hl.animation({ leaf = "layersOut",   enabled = true, speed = 2,   bezier = "out",    style = "fade" })
+hl.animation({ leaf = "workspaces",  enabled = true, speed = 4,   bezier = "smooth", style = "slide" })
 -- Scratchpads drop down from the top
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 2.5, bezier = "snap", style = "slidevert" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4, spring = "pop", style = "slidevert" })
 
 hl.config({
     dwindle = {
@@ -170,6 +183,9 @@ hl.config({
         kb_options = "grp:win_space_toggle",
         kb_rules   = "",
 
+        repeat_delay = 350,   -- ms before a held key starts repeating (default 600)
+        repeat_rate  = 30,    -- repeats per second while held (default 25)
+
         follow_mouse = 1,
         sensitivity  = 0,
 
@@ -193,15 +209,16 @@ hl.device({
     scroll_points = "1 0 0.6 1.4 2.4 3.6 5.0 6.6 8.4 10.4",
 
     -- Cursor curve, standing in for the default one it replaces: slow movement is slowed
-    -- down for precision (1.14x), fast movement speeds up (towards 4.8x).
+    -- down for precision (1.6x), fast movement speeds up (towards 6.7x).
     -- Cursor too slow? Raise all the numbers a bit; too fast? lower them.
     -- (tried "custom 1 0 0.4 1.0 1.8 2.8 4.0 5.4 7.0 8.8": too slow,
     --  then "custom 1 0 0.6 1.5 2.7 4.2 6 8.1 10.5 13.2": a little too slow,
     --  then "custom 1 0 0.72 1.8 3.24 5.04 7.2 9.72 12.6 15.84": precise moves a bit slow,
     --  then "custom 1 0 0.86 2 3.5 5.3 7.4 9.85 12.6 15.84": everything a bit slow,
     --  then "custom 1 0 0.95 2.2 3.85 5.83 8.14 10.84 13.86 17.42": fast swipes up to 4x,
-    --  then "custom 1 0 0.95 2.2 3.85 5.83 8.33 11.33 14.83 18.83": everything 20% faster)
-    accel_profile = "custom 1 0 1.14 2.64 4.62 7 10 13.6 17.8 22.6",
+    --  then "custom 1 0 0.95 2.2 3.85 5.83 8.33 11.33 14.83 18.83": everything 20% faster,
+    --  then "custom 1 0 1.14 2.64 4.62 7 10 13.6 17.8 22.6": everything 40% faster)
+    accel_profile = "custom 1 0 1.6 3.7 6.47 9.8 14 19.04 24.92 31.64",
 })
 
 hl.gesture({

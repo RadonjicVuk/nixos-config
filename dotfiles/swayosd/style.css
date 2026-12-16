@@ -1,36 +1,42 @@
-/* Volume / brightness / Caps Lock pop-up (swayosd). Looks like one of the bar's cells:
-   square, thin edge, same see-through background. Colours (@bg, @fg, @accent ...) come
-   from colors.css, generated from the palette in home/vuk.nix.
-   After editing: systemctl --user restart swayosd */
-@import url("colors.css");
+/* Volume / brightness / Caps Lock pop-up (swayosd), styled like the scratchpads:
+   see-through background, 1px accent border, square, IBM Plex Mono.
+   Colours (@bg, @fg, @accent ...) come from colors.css, generated from the palette in
+   home/vuk.nix. After editing: systemctl --user restart swayosd */
+@import url("file:///home/vuk/.config/swayosd/colors.css");
 
 window#osd {
   border-radius: 0;
-  border: 1px solid @edge;
-  background: @bg_alpha;
+  border: 1px solid @accent;          /* same accent edge as the scratchpad windows */
+  /* 0.85 like kitty was hard to notice on such a small box over dark windows; 0.55 lets
+     what's behind clearly show through. Higher = more solid (1 = solid). */
+  background: alpha(@bg, 0.55);
   box-shadow: none;
 }
 window#osd #container {
-  margin: 10px 16px;
-  min-width: 300px;
+  margin: 14px 18px;
+  min-width: 320px;
 }
-window#osd image { color: @fg; margin-right: 12px; }
+
+/* icon + percentage in the terminal's text colour and font */
+window#osd image { color: @fg; margin-right: 14px; }
 window#osd label {
-  color: @muted;
+  color: @fg;
   font-family: "IBM Plex Mono";
-  font-weight: bold;
-  font-size: 15px;
-  margin-left: 12px;
+  font-size: 17px;
+  margin-left: 14px;
 }
-/* muted speaker / mic: the level bar turns accent */
-window#osd progressbar:disabled { opacity: 1; }
-window#osd progressbar:disabled progress { background: @accent; }
+
+/* level bar: thin, like a progress line in the terminal */
 window#osd progressbar, window#osd segmentedprogress {
-  min-height: 4px; border-radius: 0; background: transparent; border: none;
+  min-height: 3px; border-radius: 0; background: transparent; border: none;
 }
 window#osd trough, window#osd segment {
-  min-height: inherit; border-radius: 0; border: none; background: @rule;
+  min-height: inherit; border-radius: 0; border: none; background: alpha(@fg, 0.15);
 }
 window#osd progress, window#osd segment.active {
   min-height: inherit; border-radius: 0; border: none; background: @fg;
 }
+
+/* muted speaker / mic: the level bar turns accent */
+window#osd progressbar:disabled { opacity: 1; }
+window#osd progressbar:disabled progress { background: @accent; }

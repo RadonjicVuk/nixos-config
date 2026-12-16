@@ -7,12 +7,9 @@
 # Colour helpers live in style.nix; every module gets them as `style`.
 { lib, ... }:
 let
-  # ---- THEME: pick ONE palette file. Everything (Hyprland, bar, kitty, fuzzel,
-  # mako, zathura, lock screen, pop-ups) is coloured from it. Then run `theme-reload`.
-  #   ./palette.nix        SLAB (original monochrome + orange)
-  #   ./palette-tower.nix  CELL TOWER (from a-cell-tower.png)
-  #   ./palette-cherry.nix CHERRY (from found-my-cherry-tree.jpg)
-  palette = import ./palette-cherry.nix;
+  # ---- THEME: the colours live in palette.nix. Everything (Hyprland, bar, kitty, fuzzel,
+  # mako, zathura, lock screen, pop-ups) is coloured from it. After changes: `theme-reload`.
+  palette = import ./palette.nix;
 
   # How see-through kitty, the bar, fuzzel and the pop-ups are: 1.0 = solid, 0.0 = invisible
   opacity = "0.85";
