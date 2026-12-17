@@ -374,10 +374,20 @@ hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd(menuToggle("notif-history")),
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(menuToggle([[sel=$(cliphist list | fuzzel --dmenu --prompt 'clip > ') && printf '%s' "$sel" | cliphist decode | wl-copy]])), { description = "Clipboard history" })
 
 -- Screenshots: region to clipboard / whole screen to ~/Pictures (with a notification)
--- Cancelling the region selection (Esc) exits quietly.
-local shotRegion = [[g=$(slurp -b 0f0e1288 -c f1f2f2ff -w 1) || exit 0; grim -g "$g" - | wl-copy && notify-send -t 2500 'SCREENSHOT' 'Region copied to clipboard']]
+-- Region: the screen freezes first (hyprpicker draws a still copy of it on top), so
+-- videos, menus and tooltips stay put while you drag. Esc cancels quietly.
+-- No shade over the screen while selecting (-b fully transparent), just a thin
+-- palette-coloured outline around the box.
+local shotRegion = "hyprpicker -r -z & p=$!; sleep 0.1; "
+    .. "if g=$(slurp -b 00000000 -c " .. P.fg .. "ff -w 1); then "
+    .. [[grim -g "$g" - | wl-copy && done=1; fi; kill $p; ]]
+    .. [=[[ -n "$done" ] && notify-send -t 2500 'SCREENSHOT' 'Region copied to clipboard']=]
 local shotFull   = [[mkdir -p ~/Pictures; f=~/Pictures/$(date +%F_%H-%M-%S).png; grim "$f" && notify-send -t 2500 'SCREENSHOT' "Saved $(basename "$f")"]]
-hl.bind("Print",         hl.dsp.exec_cmd(shotRegion), { description = "Screenshot region to clipboard" })
+-- Print again while selecting cancels it (like the menus), instead of starting a second one
+hl.bind("Print",         hl.dsp.exec_cmd("pkill -x slurp || { " .. shotRegion .. "; }"), { description = "Screenshot region to clipboard (again: cancel)" })
+-- The frozen copy must appear instantly: no pop-in animation, or the "frozen" screen
+-- would visibly zoom in
+hl.layer_rule({ match = { namespace = "hyprpicker" }, no_anim = true })
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd(shotFull), { description = "Screenshot screen to ~/Pictures" })
 
 -- Workspaces with scroll

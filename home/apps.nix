@@ -87,5 +87,6 @@ in
     (vscode.override { commandLineArgs = "--password-store=gnome-libsecret"; }).fhs
     vesktop        # chat
     zapzap         # WhatsApp (WhatsApp Web wrapper; no official Linux app)
+    pinta          # simple image editor, like Paint.NET (layers, shapes, text)
   ];
 }

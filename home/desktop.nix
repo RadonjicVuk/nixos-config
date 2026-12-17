@@ -272,6 +272,7 @@ in
     pavucontrol    # volume control
     wl-clipboard   # copy/paste from the terminal
     grim slurp     # screenshots
+    hyprpicker     # freezes the screen while you pick a screenshot region (Print)
     hyprpaper      # wallpaper
     libnotify      # notify-send (pomodoro, focus mode)
     playerctl      # media keys
