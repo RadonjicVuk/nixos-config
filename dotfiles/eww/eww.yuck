@@ -1,0 +1,17 @@
+; eww widgets. Live dotfile: edit and save, eww reloads by itself.
+; Colours: colors.scss (generated from home/palette.nix), look: eww.scss.
+
+(defpoll time :interval "5s"  "date +%H:%M")
+(defpoll date :interval "60s" "date '+%A · %-d %b %Y · W%V' | tr '[:lower:]' '[:upper:]'")
+
+; Calendar panel: click the clock in the bar (eww open --toggle calendar)
+(defwindow calendar
+  :monitor 0
+  :geometry (geometry :x "0px" :y "44px" :anchor "top center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable "none"
+  (box :class "panel" :orientation "v" :space-evenly false
+    (label :class "big" :halign "start" :text time)
+    (label :class "sub" :halign "start" :text date)
+    (calendar :class "cal")))

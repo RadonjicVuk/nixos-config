@@ -1,0 +1,37 @@
+// Look of the eww panels: square, see-through like the bar, IBM Plex Mono.
+@import "colors";
+
+window.calendar { background-color: transparent; }
+
+.panel {
+  background-color: rgba($bg, 0.85);
+  border: 1px solid $edge;
+  padding: 16px 18px 14px;
+  font-family: "IBM Plex Mono";
+  color: $fg;
+}
+
+.big {
+  font-size: 44px;
+  font-weight: bold;
+  color: $fg;
+}
+
+.sub {
+  font-size: 12px;
+  color: $muted;
+  margin: 4px 0 14px;
+}
+
+// Month grid. GTK draws it in one widget; these are its parts:
+.cal {
+  background-color: transparent;
+  color: $fg;
+  font-size: 13px;
+  padding: 2px;
+}
+.cal.header { color: $fg; font-weight: bold; }            // month + year
+.cal.button { color: $muted; }                            // ‹ › arrows
+.cal.highlight { color: $muted; font-size: 11px; font-weight: bold; }  // MO TU WE ...
+.cal:indeterminate { color: $dim; }                       // days of other months
+.cal:selected { background-color: $fg; color: $bg; font-weight: bold; }  // today

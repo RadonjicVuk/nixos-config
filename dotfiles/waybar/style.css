@@ -1,0 +1,120 @@
+/* SLAB bar — floating blocks, 1px rules, big workspace numbers.
+   Inversion marks "active", orange only for alerts. Saves reload live.
+   Colours (@bg, @fg, @accent ...) come from colors.css, generated from home/palette.nix. */
+
+@import "colors.css";
+
+* {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 15px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+/* The three blocks */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: @bg;
+    border: 1px solid @edge;
+    margin: 0;
+}
+
+tooltip {
+    background: @bg;
+    border: 1px solid @fg;
+    border-radius: 0;
+}
+tooltip label {
+    color: @fg;
+    font-size: 14px;
+}
+
+/* ---- Workspaces: big numbers ---- */
+#workspaces {
+    padding: 0;
+}
+#workspaces button {
+    font-size: 18px;
+    font-weight: 500;
+    padding: 3px 13px;
+    min-width: 14px;
+    color: @light;
+    background: transparent;
+    border-right: 1px solid @rule;
+}
+#workspaces button.empty {
+    color: @dim;
+}
+#workspaces button:hover {
+    background: @surface;
+    color: @fg;
+    box-shadow: none;
+}
+#workspaces button.active {
+    background: @fg;
+    color: @bg;
+}
+#workspaces button.urgent {
+    background: @accent;
+    color: @bg;
+}
+
+#window {
+    padding: 0 14px;
+    color: @muted;
+}
+window#waybar.empty #window {
+    padding: 0;
+}
+
+/* ---- Clock ---- */
+#clock {
+    padding: 3px 16px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* ---- Right block: bold white LABEL, smaller grey value ----
+   (labels are coloured in config.jsonc; the colour here is the value's) */
+#language,
+#memory,
+#temperature,
+#backlight,
+#pulseaudio,
+#network,
+#battery {
+    padding: 3px 14px;
+    color: @muted;
+    border-left: 1px solid @rule;
+}
+#language {
+    border-left: none;   /* first cell in the right block */
+}
+
+/* Alerts: the value turns orange */
+#memory.warning,
+#memory.critical,
+#temperature.critical,
+#pulseaudio.muted,
+#network.disconnected,
+#battery.warning:not(.charging) {
+    color: @accent;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @light;
+}
+#battery.critical:not(.charging) {
+    background: @accent;
+    color: @bg;
+}

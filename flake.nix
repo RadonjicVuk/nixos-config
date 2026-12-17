@@ -20,22 +20,14 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, nixos-hardware, claude-desktop, ... }: {
+  # Wiring only: each host imports what it needs from `inputs` itself.
+  outputs = inputs@{ nixpkgs, ... }: {
     nixosConfigurations.x1 = nixpkgs.lib.nixosSystem {
-      modules = [
-        ./hosts/x1
-        nixos-hardware.nixosModules.lenovo-thinkpad-x1-9th-gen
-
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.backupFileExtension = "hm-bak";
-          home-manager.users.vuk = import ./home/vuk.nix;
-        }
-
-        { nixpkgs.overlays = [ claude-desktop.overlays.default ]; }
-      ];
+      specialArgs = { inherit inputs; };   # makes `inputs` available in every module
+      modules = [ ./hosts/x1 ];
     };
+
+    # `nix fmt` formats every .nix file in the repo
+    formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
   };
 }
