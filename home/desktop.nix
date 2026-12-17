@@ -6,7 +6,8 @@ let
 
   # Notification sound: dotfiles/sounds/notification.ogg in the repo (played from there,
   # so swapping the file needs no rebuild). No file = silent.
-  notifySound = "exec ${pkgs.pipewire}/bin/pw-play ${repo}/dotfiles/sounds/notification.ogg";
+  # --volume: 1.0 = the file's own loudness, relative to your current volume
+  notifySound = "exec ${pkgs.pipewire}/bin/pw-play --volume 0.5 ${repo}/dotfiles/sounds/notification.ogg";
 
   repo = "${config.home.homeDirectory}/nixos-config";
   link = path: config.lib.file.mkOutOfStoreSymlink "${repo}/dotfiles/${path}";
@@ -196,6 +197,15 @@ in
   xdg.configFile."swayosd/style.css".source = link "swayosd/style.css";   # restart swayosd after edits
   # Wi-Fi menu (ALT+W / click NET): networkmanager_dmenu shown in fuzzel
   xdg.configFile."networkmanager-dmenu/config.ini".source = link "networkmanager-dmenu/config.ini";
+
+  # --- eww: drop-down panels (calendar: click the clock). Widgets and look are live
+  # dotfiles in dotfiles/eww; the colours are generated from the palette (theme.nix).
+  programs.eww = {
+    enable = true;
+    systemd.enable = true;   # eww daemon runs with the desktop session
+  };
+  xdg.configFile."eww/eww.yuck".source = link "eww/eww.yuck";
+  xdg.configFile."eww/eww.scss".source = link "eww/eww.scss";
 
   # Bar label formats, coloured from the palette. dotfiles/waybar/config.jsonc pulls
   # this in with "include"; a "format" set there would override these, so it has none.

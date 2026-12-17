@@ -30,6 +30,7 @@
 
     "clock": {
         "interval": 30,
+        "on-click": "eww open --toggle calendar",   // calendar panel (dotfiles/eww)
         "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
             "mode": "month",
