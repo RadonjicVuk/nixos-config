@@ -198,6 +198,23 @@ in
   # Wi-Fi menu (ALT+W / click NET): networkmanager_dmenu shown in fuzzel
   xdg.configFile."networkmanager-dmenu/config.ini".source = link "networkmanager-dmenu/config.ini";
 
+  # Password window for networks that need a login NetworkManager hasn't saved (eduroam
+  # and other WPA-Enterprise Wi-Fi, VPNs, a wrong saved password). Hyprland has no such
+  # helper of its own, so without this those connections just fail. nm-applet runs in the
+  # background only: the bar has no tray, so it shows no icon; ALT+W stays the Wi-Fi menu.
+  systemd.user.services.nm-applet = {
+    Unit = {
+      Description = "NetworkManager password prompts (nm-applet)";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.networkmanagerapplet}/bin/nm-applet --indicator";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   # --- eww: drop-down panels (calendar: click the clock). Widgets and look are live
   # dotfiles in dotfiles/eww; the colours are generated from the palette (theme.nix).
   programs.eww = {
