@@ -1,0 +1,102 @@
+[31265:1218/204708.688044:ERROR:ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc:249] '--ozone-platform=wayland' is not compatible with Vulkan. Consider switching to '--ozone-platform=x11' or disabling Vulkan
+
+(claude-desktop:31198): GLib-GIO-CRITICAL **: 20:47:08.838: g_settings_schema_source_lookup: assertion 'source != NULL' failed
+/run/current-system/sw/bin/xdg-open: line 1047: x-www-browser: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: firefox: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: iceweasel: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: seamonkey: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: mozilla: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: epiphany: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: konqueror: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: chromium: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: chromium-browser: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: google-chrome: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: www-browser: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: links2: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: elinks: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: links: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: lynx: command not found
+/run/current-system/sw/bin/xdg-open: line 1047: w3m: command not found
+xdg-open: no method available for opening 'https://www.siliconchip.com.au/Issue/SC/2010/December/A+Hot-Wire+Cutter+With+Inbuilt+Heat+Controller'
+
+(claude-desktop:31198): GLib-GIO-CRITICAL **: 20:47:20.773: g_settings_schema_source_lookup: assertion 'source != NULL' failed
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: save-page-for-next-launch (24ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: forget-reopen-after-update (23ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: hushed-heron-stop (23ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: remote-tools-device-cleanup (23ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: settle-launch-record (19ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: persisted-hints (19ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: drop-early-shell-look (19ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: buddy-tokens-today (19ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: marl-sorrel-owed-revokes (19ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: persist-main-window-state (18ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: tell-pages-app-quitting (17ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: pty-host-shutdown (12ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: artifact-app-closed-row (11ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: gitCallCounts (9ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: code-mode-word-save-off (9ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: quiet-orchard-approvals-save-off (9ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: ccd-session-secrets-at-session-end (9ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: local-session-pty-cleanup (5ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: local-session-delete-notes (5ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: placed-servers-allowed-save-off (4ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: sim-sidecar (4ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: android-install (4ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: android-cli-create (4ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: ios-runtime-download (4ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: sim-emulators-before-update (3ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: sim-end-attachments (3ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: chrome-import-site-records (33ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: plan-usage-history (33ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: finishJumpListClear (33ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: staged-downloads (33ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: cliTempRootsPersist (15ms)
+2026-12-18 20:47:59 [info] [LocalMcpServerManager] Closing all (0 servers)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: mcp-shutdown (33ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: cowork-deletion-outbox-batch (17ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: coworkTaskViewStamps (16ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: plugin-mcp-server-cleanup (15ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: flushPendingStallRows (32ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: task-backlog-withdrawals (21ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: remote-file-downloads (16ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: direct-mcp-host-shutdown (33ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: local-mcp-server-cleanup (23ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: session-health-tracking (23ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: preview-cleanup (42ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: code-tab-token-log-out-revoke (33ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: cowork-connector-token (24ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: persist-session-popouts (39ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: everyday-token-held-revoke (48ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: prototype-cleanup (37ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: typed-artifact-views (31ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: sim-debugger-waits (16ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: local-session-flush (18ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: remote-server-cleanup (38ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: lam-session-stop-all (24ms)
+2026-12-18 20:47:59 [info] [CCD] quit: went over 0 SSH session record(s) in 0ms (0 waiting-input snapshot(s) queued), stopped 0 local session(s) in 18ms, flush: records 1ms, waiting input 1ms
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: local-session-stop-all (23ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: sim-recordings (18ms)
+2026-12-18 20:47:59 [info] [startup-perf] main window lost focus 51452 ms after launch
+2026-12-18 20:47:59 [info] [startup-perf] shell page (the main window's own page, under the claude.ai view) timeline, read at 51454 ms after launch because the app was quitting (its windows were hidden just before); times are ms after launch, null means not recorded: {"visibility":"visible from 1173 ms, hidden from 2749 ms","painted_ms":1376,"presented_ms":1441}
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: startup-window-log (37ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: claudeAiImportRemoteZips (43ms)
+2026-12-18 20:47:59 [info] [startup-perf] main window lost focus 51461 ms after launch
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: ccd-session-secrets (36ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: run-marks (56ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: stop-early-second-starts (71ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: popout-window-cleanup (96ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: webcontentsview-cleanup (102ms)
+2026-12-18 20:47:59 [info] [sessions-api] Environment env_01FHiaEpv4DFN6NVsn44h5t1 marked offline
+2026-12-18 20:47:59 [info] [sessions-api] Environment env_01KNAhvWGYAWf2dASD6yEiaS marked offline
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: remote-control-serve (336ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: flushEventQueue (352ms)
+2026-12-18 20:47:59 [info] Successfully run onQuitCleanup: flush-web-storage (350ms)
+2026-12-18 20:47:59 [info] onQuitCleanup handlers done: 359ms across 77 handlers; slowest flushEventQueue 352ms
+2026-12-18 20:47:59 [info] Successully ran all onQuitCleanup handlers, marking readyForQuit
+2026-12-18 20:47:59 [info] beforeQuit: handler fired, going down
+2026-12-18 20:47:59 [info] beforeQuit: handler is ready for quit, so quitting
+2026-12-18 20:47:59 [info] [startup-perf] main window close requested (the app may hide it instead) 51759 ms after launch
+2026-12-18 20:47:59 [info] [startup-perf] main window closed 51762 ms after launch
+2026-12-18 20:47:59 [info] willQuit: handler fired, going down
+2026-12-18 20:47:59 [info] willQuit: handler is ready for quit, so quitting
+2026-12-18 20:47:59 [info] [git] worker exited (0); will refork on next request

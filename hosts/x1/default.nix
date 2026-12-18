@@ -129,6 +129,12 @@
     };
   };
 
+  # --- Browser ---
+  # Installed system-wide (not in home/apps.nix) so apps that don't see the user profile
+  # still find it: links clicked in the Claude app go through xdg-open, which runs with a
+  # PATH without the per-user profile and failed with "firefox: command not found"
+  programs.firefox.enable = true;
+
   # --- Fonts ---
   fonts.packages = with pkgs; [
     noto-fonts

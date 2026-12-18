@@ -87,7 +87,6 @@ in
   xdg.configFile."mimeapps.list".force = true;
 
   home.packages = with pkgs; [
-    firefox        # browser
     claude-desktop
     # Apps
     spotify        # music
