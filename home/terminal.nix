@@ -75,5 +75,6 @@ in
     libqalculate   # qalc (ALT+= calculator)
     tio            # serial monitor (ALT+U)
     btop fastfetch
+    _7zz-rar       # 7zz: 7-Zip for zip/7z/rar/tar (pack + unpack); yazi uses it for archive previews
   ];
 }
