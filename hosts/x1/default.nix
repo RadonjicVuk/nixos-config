@@ -51,7 +51,7 @@
   # --- User ---
   users.users.vuk = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "video" "dialout" ];
+    extraGroups = [ "wheel" "networkmanager" "video" "dialout" "tss" ];   # tss: use the TPM without sudo
   };
 
   # --- Keyring (VS Code, Discord, etc. store passwords here) ---
@@ -61,6 +61,10 @@
   # passwords through the "login" service, so fingerprint is switched off there.
   security.pam.services.login.fprintAuth = false;
   programs.seahorse.enable = true;                          # optional: app to view/manage saved passwords
+
+  # --- TPM (the laptop's security chip) ---
+  security.tpm2.enable = true;
+  security.tpm2.tctiEnvironment.enable = true;   # tpm2-tools etc. find the TPM on their own
 
   # --- Lock after sleep ---
   # hyprlock reads the fingerprint itself, next to the password box; adding it here

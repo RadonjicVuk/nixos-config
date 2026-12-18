@@ -1,5 +1,5 @@
 # Apps, PDF reader, default apps, standard folders
-{ config, pkgs, style, ... }:
+{ config, lib, pkgs, style, ... }:
 let
   inherit (style) c rgba;
 in
@@ -49,7 +49,16 @@ in
       let
         browser = "firefox.desktop";
         editor  = "code.desktop";
-      in {
+        player  = "io.github.celluloid_player.Celluloid.desktop";
+        media = types: lib.genAttrs types (_: player);
+      in
+      # Video and audio files open in Celluloid
+      media [
+        "video/mp4" "video/x-matroska" "video/webm" "video/quicktime" "video/x-msvideo"
+        "video/mpeg" "video/ogg" "video/x-flv" "video/3gpp" "video/mp2t"
+        "audio/mpeg" "audio/flac" "audio/ogg" "audio/opus" "audio/x-wav" "audio/wav"
+        "audio/mp4" "audio/aac" "audio/x-m4a" "audio/webm"
+      ] // {
         "text/html"                = browser;
         "x-scheme-handler/http"    = browser;
         "x-scheme-handler/https"   = browser;
@@ -88,5 +97,6 @@ in
     vesktop        # chat
     zapzap         # WhatsApp (WhatsApp Web wrapper; no official Linux app)
     pinta          # simple image editor, like Paint.NET (layers, shapes, text)
+    celluloid      # video/audio player (mpv inside, GTK4: follows the palette)
   ];
 }
