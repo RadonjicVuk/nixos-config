@@ -119,6 +119,14 @@
     enable = true;
     alsa.enable = true;
     pulse.enable = true;
+    # Speakers stay open (and hiss) for 5 s after sound stops before powering down;
+    # power them down after 1 s instead
+    wireplumber.extraConfig."10-speakers-sleep-fast" = {
+      "monitor.alsa.rules" = [{
+        matches = [{ "node.name" = "~alsa_output.*"; }];
+        actions.update-props."session.suspend-timeout-seconds" = 1;
+      }];
+    };
   };
 
   # --- Fonts ---

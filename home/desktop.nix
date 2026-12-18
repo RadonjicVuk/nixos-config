@@ -7,7 +7,7 @@ let
   # Notification sound: dotfiles/sounds/notification.ogg in the repo (played from there,
   # so swapping the file needs no rebuild). No file = silent.
   # --volume: 1.0 = the file's own loudness, relative to your current volume
-  notifySound = "exec ${pkgs.pipewire}/bin/pw-play --volume 0.5 ${repo}/dotfiles/sounds/notification.ogg";
+  notifySound = "exec ${pkgs.pipewire}/bin/pw-play --volume 0.1 ${repo}/dotfiles/sounds/notification.ogg";
 
   repo = "${config.home.homeDirectory}/nixos-config";
   link = path: config.lib.file.mkOutOfStoreSymlink "${repo}/dotfiles/${path}";
